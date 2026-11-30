@@ -1,45 +1,47 @@
 {
  "datasets": {
   "ichi": {
-   "updated": "2026-11-29T07:24:03Z",
+   "updated": "2026-11-30T08:17:33Z",
    "lastAttempt": {
-    "at": "2026-11-29T07:24:03Z",
+    "at": "2026-11-30T08:17:33Z",
     "ok": true
    }
   },
   "v2": {
-   "updated": "2026-11-23T01:25:30Z",
+   "updated": "2026-11-30T08:19:35Z",
    "lastAttempt": {
-    "at": "2026-11-23T01:25:30Z",
+    "at": "2026-11-30T08:19:35Z",
     "ok": true
    }
   },
   "bh": {
-   "updated": "2026-11-23T01:26:07Z",
+   "updated": "2026-11-30T08:20:10Z",
    "lastAttempt": {
-    "at": "2026-11-23T01:26:07Z",
+    "at": "2026-11-30T08:20:10Z",
     "ok": true
    }
   }
  },
  "messages": {
   "ichi": {
-   "at": "2026-11-29T07:24:03Z",
-   "text": "Không có tín hiệu mới hôm nay. Nến 3D tiếp theo đóng 2026-11-30 07:00, nến tuần 2026-11-30 07:00."
+   "at": "2026-11-30T08:17:33Z",
+   "text": "Không có tín hiệu mới hôm nay. Nến 3D tiếp theo đóng 2026-12-01 07:00, nến tuần 2026-12-07 07:00.\nKhung tuần đang giữ 0 coin."
   },
   "v2": {
-   "at": "2026-11-23T01:25:30Z",
-   "text": "BÁN NỐT 50%: INIT (crypto)\nVỪA THOÁT: UNI (2.5R), ZEC (2.99R), NEAR (2.32R), ZRO (0.99R), ETHFI (1.28R), DOT (-1R), VNZ (-1.08R), ACB (-1.05R), SHB (-1.15R), TCB (-1.17R), VIB (-1.16R), VNM (-1.07R)\nBTC: Vừa thoát; VNINDEX: Chờ vượt Tenkan. Đang giữ 15 mã, đã chốt 2R giữ 50%: 3 mã."
+   "at": "2026-11-30T08:19:35Z",
+   "text": "BÁN NỐT 50%: QNT (crypto)\nVỪA THOÁT: INIT (2.84R), CTG (-1.05R), MSN (-1.06R)\nBTC: Vừa thoát; VNINDEX: Chờ vượt Tenkan. Đang giữ 14 mã, đã chốt 2R giữ 50%: 1 mã."
   },
   "bh": {
-   "at": "2026-11-23T01:26:07Z",
-   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 94.91, giá hiện 70.6; LINK (crypto) cần tuần đóng trên Tenkan 11.8745, giá hiện 8.809; TWT (crypto) cần tuần đóng trên Tenkan 0.451, giá hiện 0.3154; LDO (crypto) cần tuần đóng trên Tenkan 0.3634, giá hiện 0.235; ONDO (crypto) cần tuần đóng trên Tenkan 0.43145, giá hiện 0.2809; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 34.275, giá hiện 30.95; VNM (CK, nghìn đ) cần tuần đóng trên Tenkan 54.625, giá hiện 51.4; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 71.6, giá hiện 69.9; PNJ (CK, nghìn đ) cần tuần đóng trên Tenkan 25.15, giá hiện 13.5\nĐANG TÍCH LŨY: AAVE, GAS, OIL, HVN, SAB"
+   "at": "2026-11-30T08:20:10Z",
+   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 94.315, giá hiện 71.62; LINK (crypto) cần tuần đóng trên Tenkan 11.8745, giá hiện 9.081; TWT (crypto) cần tuần đóng trên Tenkan 0.4498, giá hiện 0.2927; LDO (crypto) cần tuần đóng trên Tenkan 0.36075, giá hiện 0.2345; ONDO (crypto) cần tuần đóng trên Tenkan 0.43145, giá hiện 0.2758; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 33.875, giá hiện 30.75; VNM (CK, nghìn đ) cần tuần đóng trên Tenkan 54.385, giá hiện 54; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 71.7, giá hiện 67.7\nĐANG TÍCH LŨY: AAVE, GAS, OIL, SAB, PNJ"
   }
  },
  "lastRun": {
-  "at": "2026-11-29T07:24:06Z",
+  "at": "2026-11-30T08:20:12Z",
   "jobs": [
-   "ichi"
+   "ichi",
+   "v2",
+   "bh"
   ]
  }
 }
