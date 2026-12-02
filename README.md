@@ -9,6 +9,7 @@ Gói này thay cho 3 tác vụ định kỳ trên Claude. GitHub tự chạy cá
 | Mua đáy và giữ | Sáng thứ Hai | Binance + CoinMarketCap + DNSE |
 | Vàng H4 (RSI 21) | 4 giờ một lần, sau khi đóng nến H4; chỉ nhắn khi có tín hiệu mua hoặc thoát lệnh | Binance (PAXG) |
 | BNB H4 (RSI 14) | Như Vàng H4 | Binance |
+| Chứng khoán ngày (RSI 14, 3R) | 15:20 thứ Hai–Sáu; chỉ nhắn khi có mã báo mua hoặc thoát lệnh | DNSE |
 
 GitHub đôi khi chạy trễ lịch từ 5 đến 30 phút, đó là chuyện bình thường.
 
@@ -62,7 +63,7 @@ Từ đây mọi thứ chạy tự động.
 ## Dùng hằng ngày
 - **Thông báo Telegram** là bản tóm tắt: MUA MỚI, THOÁT, CHỜ LẦN 3…
 - **Dashboard** có đủ chi tiết: tab Tổng quan, Ichimoku 3D, Ichimoku tuần, V2 tuần, Mua đáy. Bạn có thể lọc theo crypto hoặc chứng khoán, lọc theo trạng thái, tìm mã, bấm tiêu đề cột để sắp xếp, và xem lịch sử lệnh.
-- **Chạy tay bất cứ lúc nào:** vào Actions → Cập nhật tín hiệu → Run workflow. Chọn `all` để chạy cả 5 bộ, hoặc chọn `ichi`, `v2`, `bh`, `gold`, `bnb`, `gold,bnb` để chạy riêng. Chạy tay `gold` hoặc `bnb` luôn gửi tin trạng thái hiện tại.
+- **Chạy tay bất cứ lúc nào:** vào Actions → Cập nhật tín hiệu → Run workflow. Chọn `all` để chạy tất cả, hoặc chọn `ichi`, `v2`, `bh`, `gold`, `bnb`, `gold,bnb`, `vn` để chạy riêng. Chạy tay `gold`, `bnb` hoặc `vn` luôn gửi tin trạng thái hiện tại.
 - Nếu một bộ quét bị lỗi, ví dụ nguồn giá tạm ngừng, Telegram sẽ báo ⚠️ và dashboard giữ nguyên dữ liệu cũ.
 
 ## Thay đổi danh sách mã
@@ -70,6 +71,7 @@ Mở file trong thư mục `scripts/` trên GitHub, bấm biểu tượng bút c
 - `build_ichi.py`: sửa `COINS_3D` và `COINS_1W`
 - `v2scan.py`: sửa `C_WATCH`, `V_WATCH`, `VN30`
 - `bhscan.py`: sửa `CRYPTO`, `STOCKS`
+- `vn1d.py`: sửa `SYMBOLS` (danh sách mã chứng khoán ngày) và `TP_R` (3)
 - Vàng H4 và BNB H4: mã, chu kỳ RSI và ngày bắt đầu nằm ở mục `gold`, `bnb` trong `run.py`; `TP_R` (5) và `SWING` (10) trong `h4scan.py`
 
 ## Đổi giờ chạy
