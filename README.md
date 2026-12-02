@@ -8,6 +8,7 @@ Gói này thay cho 3 tác vụ định kỳ trên Claude. GitHub tự chạy cá
 | Tín hiệu V2 khung tuần | Sáng thứ Hai | Binance + DNSE |
 | Mua đáy và giữ | Sáng thứ Hai | Binance + CoinMarketCap + DNSE |
 | Vàng H4 (RSI 21) | 4 giờ một lần, sau khi đóng nến H4; chỉ nhắn khi có tín hiệu mua hoặc thoát lệnh | Binance (PAXG) |
+| BNB H4 (RSI 14) | Như Vàng H4 | Binance |
 
 GitHub đôi khi chạy trễ lịch từ 5 đến 30 phút, đó là chuyện bình thường.
 
@@ -61,7 +62,7 @@ Từ đây mọi thứ chạy tự động.
 ## Dùng hằng ngày
 - **Thông báo Telegram** là bản tóm tắt: MUA MỚI, THOÁT, CHỜ LẦN 3…
 - **Dashboard** có đủ chi tiết: tab Tổng quan, Ichimoku 3D, Ichimoku tuần, V2 tuần, Mua đáy. Bạn có thể lọc theo crypto hoặc chứng khoán, lọc theo trạng thái, tìm mã, bấm tiêu đề cột để sắp xếp, và xem lịch sử lệnh.
-- **Chạy tay bất cứ lúc nào:** vào Actions → Cập nhật tín hiệu → Run workflow. Chọn `all` để chạy cả 4 bộ, hoặc chọn `ichi`, `v2`, `bh`, `gold` để chạy riêng từng bộ. Chạy tay `gold` luôn gửi tin trạng thái vàng hiện tại.
+- **Chạy tay bất cứ lúc nào:** vào Actions → Cập nhật tín hiệu → Run workflow. Chọn `all` để chạy cả 5 bộ, hoặc chọn `ichi`, `v2`, `bh`, `gold`, `bnb`, `gold,bnb` để chạy riêng. Chạy tay `gold` hoặc `bnb` luôn gửi tin trạng thái hiện tại.
 - Nếu một bộ quét bị lỗi, ví dụ nguồn giá tạm ngừng, Telegram sẽ báo ⚠️ và dashboard giữ nguyên dữ liệu cũ.
 
 ## Thay đổi danh sách mã
@@ -69,7 +70,7 @@ Mở file trong thư mục `scripts/` trên GitHub, bấm biểu tượng bút c
 - `build_ichi.py`: sửa `COINS_3D` và `COINS_1W`
 - `v2scan.py`: sửa `C_WATCH`, `V_WATCH`, `VN30`
 - `bhscan.py`: sửa `CRYPTO`, `STOCKS`
-- `goldh4.py`: sửa `RSI_LEN` (21), `TP_R` (5), `SWING` (10)
+- Vàng H4 và BNB H4: mã, chu kỳ RSI và ngày bắt đầu nằm ở mục `gold`, `bnb` trong `run.py`; `TP_R` (5) và `SWING` (10) trong `h4scan.py`
 
 ## Đổi giờ chạy
 Sửa dòng `cron` trong `.github/workflows/update.yml`. Giờ ghi trong đó là giờ UTC, tức giờ Việt Nam trừ 7. Ví dụ `"13 0 * * *"` nghĩa là 07:13 sáng giờ VN. V2 và Mua đáy luôn tự chạy kèm vào lần chạy của sáng thứ Hai.

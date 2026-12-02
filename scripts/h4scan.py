@@ -1,18 +1,19 @@
-"""Vàng H4 (PAXG/USDT): RSI 21 + EMA50, dừng lỗ đáy 10 nến, chốt lời 5R.
+"""Bộ quét khung H4: RSI + EMA50, dừng lỗ đáy 10 nến, chốt lời 5R. Dùng cho Vàng (PAXG, RSI 21) và BNB (RSI 14).
 
-Luật mua: RSI21 lên trên 70 -> hồi xuống dưới 50 -> cắt lên lại 50, đồng thời giá đóng cửa
+Luật mua: RSI lên trên 70 -> hồi xuống dưới 50 -> cắt lên lại 50, đồng thời giá đóng cửa
 cắt lên EMA50 (hai lần cắt lệch nhau tối đa 3 nến). Vào lệnh ở giá mở nến H4 kế tiếp.
 Dừng lỗ = đáy thấp nhất 10 nến tính tới nến tín hiệu. Chốt toàn bộ ở 5R. Mỗi lúc giữ 1 lệnh.
 R đã trừ phí 0,05% mỗi chiều. Lịch sử từ 2023 là backtest, từ ngày THEO_DOI_TU là theo dõi thật.
 
-Cách dùng: python scripts/goldh4.py <gold_status.csv> <gold_trades.csv>
+Cách dùng: python scripts/h4scan.py <status.csv> <trades.csv> [MÃ] [CHU_KỲ_RSI] [NGÀY_BẮT_ĐẦU] [TÊN]
+  ví dụ:   python scripts/h4scan.py gold_status.csv gold_trades.csv PAXGUSDT 21 2023-01-01 "PAXG (vàng)"
 """
 import csv, sys, time
 import pandas as pd
 import requests
 
-SYMBOL, RSI_LEN, RSI_HIGH, EMA_LEN, WINDOW, SWING, TP_R, FEE = "PAXGUSDT", 21, 70, 50, 3, 10, 5, 0.0005
-START = "2023-01-01"
+SYMBOL, RSI_LEN, START, NAME = "PAXGUSDT", 21, "2023-01-01", "PAXG (vàng)"   # mặc định; run.py truyền tham số
+RSI_HIGH, EMA_LEN, WINDOW, SWING, TP_R, FEE = 70, 50, 3, 10, 5, 0.0005
 THEO_DOI_TU = pd.Timestamp("2026-12-02")       # trước ngày này là kết quả backtest
 VN = pd.Timedelta(hours=7)
 
@@ -36,7 +37,7 @@ def klines():
     df["t"] = pd.to_datetime(df.t, unit="ms")
     df = df.set_index("t")[["o", "h", "l", "c"]].astype(float)
     if len(df) < 500:
-        raise SystemExit("bỏ qua: không lấy được đủ dữ liệu giá PAXG")
+        raise SystemExit(f"bỏ qua: không lấy được đủ dữ liệu giá {SYMBOL}")
     return df
 
 
@@ -68,9 +69,10 @@ def signals(df):
                         break
             if cand is not None:
                 sig.append(cand)
-    stage = {0: "Chờ RSI21 vượt 70",
-             1: "RSI21 đã trên 70, chờ hồi xuống dưới 50",
-             2: "RSI21 đã hồi dưới 50, chờ cắt lên 50 + giá cắt lên EMA50"}[st]
+    rn = f"RSI{RSI_LEN}"
+    stage = {0: f"Chờ {rn} vượt 70",
+             1: f"{rn} đã trên 70, chờ hồi xuống dưới 50",
+             2: f"{rn} đã hồi dưới 50, chờ cắt lên 50 + giá cắt lên EMA50"}[st]
     return sig, stage
 
 
@@ -118,7 +120,7 @@ def main(status_path, trades_path):
                            R=round(R, 2), lai_pct=round((px / ent - 1) * 100, 2),
                            nguon="Thực tế" if idx[i] >= THEO_DOI_TU else "Backtest", _j=j))
 
-    price, row = c[last], dict(coin="PAXG (vàng)", gia_hien_tai=round(c[last], 2), rsi21=round(df.rsi.iloc[-1], 1),
+    price, row = c[last], dict(coin=NAME, gia_hien_tai=round(c[last], 2), rsi_len=RSI_LEN, rsi=round(df.rsi.iloc[-1], 1),
                                 ema50=round(df.ema.iloc[-1], 2), giai_doan=stage, nen_dong_luc=vn(idx[last] + pd.Timedelta(hours=4)),
                                 nen_tiep_luc=vn(idx[last] + pd.Timedelta(hours=8)),
                                 gia_vao="", dung_lo="", chot_loi_5R="", R_hien_tai="", rui_ro_pct="", ghi_chu="")
@@ -146,7 +148,7 @@ def main(status_path, trades_path):
     row["so_lenh"] = len(trades)
     row["ty_le_thang"] = round(sum(t["R"] > 0 for t in trades) / len(trades) * 100, 1) if trades else ""
 
-    cols = ["coin", "trang_thai", "giai_doan", "gia_hien_tai", "rsi21", "ema50", "gia_vao", "dung_lo", "chot_loi_5R",
+    cols = ["coin", "trang_thai", "giai_doan", "gia_hien_tai", "rsi_len", "rsi", "ema50", "gia_vao", "dung_lo", "chot_loi_5R",
             "R_hien_tai", "rui_ro_pct", "so_lenh", "ty_le_thang", "tong_R", "nen_dong_luc", "nen_tiep_luc", "ghi_chu"]
     with open(status_path, "w", newline="", encoding="utf-8") as f:
         wr = csv.DictWriter(f, cols)
@@ -157,8 +159,13 @@ def main(status_path, trades_path):
         wr = csv.DictWriter(f, tcols, extrasaction="ignore")
         wr.writeheader()
         wr.writerows(trades)
-    print(f"Vàng H4: {row['trang_thai']} | {stage} | {len(trades)} lệnh đã đóng, tổng {w:.1f}R")
+    print(f"{NAME} H4: {row['trang_thai']} | {stage} | {len(trades)} lệnh đã đóng, tổng {w:.1f}R")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    a = sys.argv[1:]
+    if len(a) > 2: SYMBOL = a[2]
+    if len(a) > 3: RSI_LEN = int(a[3])
+    if len(a) > 4: START = a[4]
+    if len(a) > 5: NAME = a[5]
+    main(a[0], a[1])
