@@ -113,11 +113,15 @@ const VIEWS = {
     tcols:[["symbol","Mã"],["market","Thị trường"],["signal_week","Tuần tín hiệu"],["buy_date","Ngày mua"],["buy_price","Giá mua","num"],["dd_at_signal","Giảm lúc mua","pct"],["price","Giá nay","num"],["ret","Lãi","pct"],["max_dd_after","Giảm sâu nhất sau mua","pct"]]},
   gold:{title:"Vàng H4", file:"gold_status.csv", trades:"gold_trades.csv", key:"gold", status:"trang_thai",
     rules:"Vàng (PAXG/USDT, Binance) khung H4, cập nhật 4 giờ một lần. Mua khi RSI 21 lên trên 70, hồi xuống dưới 50 rồi cắt lên lại 50, đồng thời giá đóng cửa cắt lên EMA50 (hai lần cắt lệch nhau tối đa 3 nến). Vào ở giá mở nến kế tiếp, dừng lỗ ở đáy thấp nhất 10 nến, chốt toàn bộ ở 5R. R đã trừ phí 0,05% mỗi chiều. Lịch sử lệnh trước 02/12/2026 là backtest.",
-    cols:[["coin","Mã"],["trang_thai","Trạng thái","badge"],["giai_doan","Giai đoạn","note"],["gia_hien_tai","Giá","num"],["rsi21","RSI21","num"],["ema50","EMA50","num"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi_5R","Chốt lời 5R","num"],["R_hien_tai","R hiện tại","R"],["rui_ro_pct","Rủi ro","risk100"],["so_lenh","Số lệnh","num"],["ty_le_thang","Tỷ lệ thắng %","num"],["tong_R","Tổng R","R"],["nen_tiep_luc","Nến tiếp theo"],["ghi_chu","Ghi chú","note"]],
+    cols:[["coin","Mã"],["trang_thai","Trạng thái","badge"],["giai_doan","Giai đoạn","note"],["gia_hien_tai","Giá","num"],["rsi","RSI","num"],["ema50","EMA50","num"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi_5R","Chốt lời 5R","num"],["R_hien_tai","R hiện tại","R"],["rui_ro_pct","Rủi ro","risk100"],["so_lenh","Số lệnh","num"],["ty_le_thang","Tỷ lệ thắng %","num"],["tong_R","Tổng R","R"],["nen_tiep_luc","Nến tiếp theo"],["ghi_chu","Ghi chú","note"]],
+    tcols:[["ngay_vao","Ngày vào"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi","Chốt lời","num"],["ngay_thoat","Ngày thoát"],["gia_thoat","Giá thoát","num"],["ket_qua","Kết quả"],["so_nen","Số nến","num"],["R","R","R"],["lai_pct","Lãi","pct100"],["nguon","Nguồn"]]},
+  bnb:{title:"BNB H4", file:"bnb_status.csv", trades:"bnb_trades.csv", key:"bnb", status:"trang_thai",
+    rules:"BNB/USDT (Binance) khung H4, cập nhật 4 giờ một lần. Cùng luật với Vàng H4 nhưng dùng RSI 14: RSI lên trên 70, hồi xuống dưới 50 rồi cắt lên lại 50, đồng thời giá đóng cửa cắt lên EMA50 (lệch tối đa 3 nến). Vào ở giá mở nến kế tiếp, dừng lỗ ở đáy thấp nhất 10 nến, chốt toàn bộ ở 5R. R đã trừ phí 0,05% mỗi chiều. Lịch sử lệnh trước 02/12/2026 là backtest từ 2019.",
+    cols:[["coin","Mã"],["trang_thai","Trạng thái","badge"],["giai_doan","Giai đoạn","note"],["gia_hien_tai","Giá","num"],["rsi","RSI","num"],["ema50","EMA50","num"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi_5R","Chốt lời 5R","num"],["R_hien_tai","R hiện tại","R"],["rui_ro_pct","Rủi ro","risk100"],["so_lenh","Số lệnh","num"],["ty_le_thang","Tỷ lệ thắng %","num"],["tong_R","Tổng R","R"],["nen_tiep_luc","Nến tiếp theo"],["ghi_chu","Ghi chú","note"]],
     tcols:[["ngay_vao","Ngày vào"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi","Chốt lời","num"],["ngay_thoat","Ngày thoát"],["gia_thoat","Giá thoát","num"],["ket_qua","Kết quả"],["so_nen","Số nến","num"],["R","R","R"],["lai_pct","Lãi","pct100"],["nguon","Nguồn"]]},
 };
-const TABS = [["home","Tổng quan"],["ichi3d","Ichimoku 3D"],["ichi1w","Ichimoku tuần"],["v2","V2 tuần"],["bh","Mua đáy"],["gold","Vàng H4"]];
-const JOBNAME = {ichi:"Ichimoku 3D & tuần", v2:"Tín hiệu V2 khung tuần", bh:"Mua đáy và giữ", gold:"Vàng H4 (RSI 21)"};
+const TABS = [["home","Tổng quan"],["ichi3d","Ichimoku 3D"],["ichi1w","Ichimoku tuần"],["v2","V2 tuần"],["bh","Mua đáy"],["gold","Vàng H4"],["bnb","BNB H4"]];
+const JOBNAME = {ichi:"Ichimoku 3D & tuần", v2:"Tín hiệu V2 khung tuần", bh:"Mua đáy và giữ", gold:"Vàng H4 (RSI 21)", bnb:"BNB H4 (RSI 14)"};
 
 let META = {}; const CACHE = {}; const STATE = {};
 const bust = () => "?t=" + Date.now();
@@ -163,7 +167,7 @@ function errLine(key){
 function msgHTML(t){ return esc(t).replace(/^([A-ZÀ-Ỹ0-9 %]{3,}:)/gm,'<span class="lead">$1</span>'); }
 
 async function renderHome(){
-  const cards = ["ichi","v2","bh","gold"].map(k=>{
+  const cards = ["ichi","v2","bh","gold","bnb"].map(k=>{
     const m=META.messages?.[k], d=META.datasets?.[k];
     return `<div class="card"><h3>${JOBNAME[k]}</h3><div class="when">Cập nhật ${fmtTime(d?.updated)}</div>${errLine(k)}
       <div class="msg">${m?msgHTML(m.text):'<span class="sub">Chưa có dữ liệu</span>'}</div></div>`; }).join("");

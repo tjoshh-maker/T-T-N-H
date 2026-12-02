@@ -3,14 +3,14 @@ name: Cập nhật tín hiệu
 on:
   schedule:
     - cron: "13 0 * * *"   # 07:13 sáng giờ Việt Nam mỗi ngày (GitHub có thể chạy trễ 5–30 phút)
-    - cron: "7 4,8,12,16,20 * * *"   # Vàng H4: sau khi đóng mỗi nến H4 (11:07, 15:07, 19:07, 23:07, 03:07 giờ VN)
+    - cron: "7 4,8,12,16,20 * * *"   # Vàng H4 + BNB H4: sau khi đóng mỗi nến H4 (11:07, 15:07, 19:07, 23:07, 03:07 giờ VN)
   workflow_dispatch:         # cho phép bấm "Run workflow" để chạy tay
     inputs:
       jobs:
         description: "Chạy bộ nào"
         type: choice
         default: auto
-        options: [auto, all, ichi, v2, bh, gold]
+        options: [auto, all, ichi, v2, bh, gold, bnb, "gold,bnb"]
 
 permissions:
   contents: write
@@ -46,7 +46,7 @@ jobs:
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_CHAT_ID: ${{ secrets.ZALO_CHAT_ID }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
-        run: python scripts/run.py --jobs "${{ github.event.inputs.jobs || (github.event.schedule == '7 4,8,12,16,20 * * *' && 'gold') || 'auto' }}" || echo "SCAN_FAILED=1" >> "$GITHUB_ENV"
+        run: python scripts/run.py --jobs "${{ github.event.inputs.jobs || (github.event.schedule == '7 4,8,12,16,20 * * *' && 'gold,bnb') || 'auto' }}" || echo "SCAN_FAILED=1" >> "$GITHUB_ENV"
 
       - name: Lưu dữ liệu mới vào kho
         run: |

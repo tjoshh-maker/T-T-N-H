@@ -2,7 +2,7 @@
 
 Cách dùng:
     python scripts/run.py                 # tự chọn: Ichimoku + Vàng H4 mỗi ngày, thêm V2 + Mua đáy vào thứ Hai (giờ VN)
-    python scripts/run.py --jobs gold     # chỉ Vàng H4 (lịch 4 giờ một lần; chỉ nhắn khi có tín hiệu hoặc thoát lệnh)
+    python scripts/run.py --jobs gold,bnb # chỉ Vàng H4 và BNB H4 (lịch 4 giờ một lần; chỉ nhắn khi có tín hiệu hoặc thoát lệnh)
     python scripts/run.py --jobs all      # chạy cả 3
     python scripts/run.py --jobs ichi,v2  # chỉ chạy những bộ được nêu
     python scripts/run.py --no-send       # không gửi Telegram, chỉ in tin nhắn ra màn hình
@@ -28,8 +28,12 @@ JOBS = {
                files=["v2_signals.csv"], check=("v2_signals.csv", 50)),
     "bh": dict(name="Mua đáy và giữ", script="bhscan.py", args=["{tmp}/bh_status.csv", "{tmp}/bh_buys.csv"],
                files=["bh_status.csv", "bh_buys.csv"], check=("bh_status.csv", 20)),
-    "gold": dict(name="Vàng H4 (RSI 21)", script="goldh4.py", args=["{tmp}/gold_status.csv", "{tmp}/gold_trades.csv"],
+    "gold": dict(name="Vàng H4 (RSI 21)", script="h4scan.py",
+                 args=["{tmp}/gold_status.csv", "{tmp}/gold_trades.csv", "PAXGUSDT", "21", "2023-01-01", "PAXG (vàng)"],
                  files=["gold_status.csv", "gold_trades.csv"], check=("gold_status.csv", 1)),
+    "bnb": dict(name="BNB H4 (RSI 14)", script="h4scan.py",
+                args=["{tmp}/bnb_status.csv", "{tmp}/bnb_trades.csv", "BNBUSDT", "14", "2019-01-01", "BNB"],
+                files=["bnb_status.csv", "bnb_trades.csv"], check=("bnb_status.csv", 1)),
 }
 
 
@@ -157,25 +161,34 @@ def msg_bh(d, today):
     return out
 
 
-def msg_gold(d, today):
+def msg_h4(d, key, label, extra=""):
     """Trả về (các dòng, có cần nhắn không). Lịch 4 giờ chỉ nhắn khi có sự kiện; chạy tay thì luôn nhắn."""
-    r = read_csv(os.path.join(d, "gold_status.csv"))[0]
-    st = r["trang_thai"]
+    r = read_csv(os.path.join(d, f"{key}_status.csv"))[0]
+    st, rn = r["trang_thai"], f"RSI{r['rsi_len']}"
     if st == "Mua mới":
-        lines = [f"VÀNG H4 BÁO MUA: giá vào ~{fmt(r['gia_vao'])}, dừng lỗ {fmt(r['dung_lo'])} (rủi ro {r['rui_ro_pct']}%), "
-                 f"chốt lời 5R {fmt(r['chot_loi_5R'])}. RSI21 {r['rsi21']}, EMA50 {fmt(r['ema50'])}.",
-                 "Giá theo PAXG: tính lại dừng lỗ và 5R theo giá vàng trên sàn của bạn."]
+        lines = [f"{label} BÁO MUA: giá vào ~{fmt(r['gia_vao'])}, dừng lỗ {fmt(r['dung_lo'])} (rủi ro {r['rui_ro_pct']}%), "
+                 f"chốt lời 5R {fmt(r['chot_loi_5R'])}. {rn} {r['rsi']}, EMA50 {fmt(r['ema50'])}."]
+        if extra:
+            lines.append(extra)
     elif st == "Thoát lệnh":
-        lines = [f"VÀNG H4 THOÁT: {r['ghi_chu']} Kết quả {r['R_hien_tai']}R (vào {fmt(r['gia_vao'])})."]
+        lines = [f"{label} THOÁT: {r['ghi_chu']} Kết quả {r['R_hien_tai']}R (vào {fmt(r['gia_vao'])})."]
     else:
-        lines = [f"Giá {fmt(r['gia_hien_tai'])}, RSI21 {r['rsi21']}, EMA50 {fmt(r['ema50'])}. Giai đoạn: {r['giai_doan']}."]
+        lines = [f"Giá {fmt(r['gia_hien_tai'])}, {rn} {r['rsi']}, EMA50 {fmt(r['ema50'])}. Giai đoạn: {r['giai_doan']}."]
         if st == "Đang giữ":
             lines.insert(0, f"ĐANG GIỮ: vào {fmt(r['gia_vao'])}, dừng lỗ {fmt(r['dung_lo'])}, chốt lời {fmt(r['chot_loi_5R'])}, hiện {r['R_hien_tai']}R.")
     notify = st in ("Mua mới", "Thoát lệnh") or os.environ.get("GITHUB_EVENT_NAME") != "schedule"
     return lines, notify
 
 
-MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh, "gold": msg_gold}
+def msg_gold(d, today):
+    return msg_h4(d, "gold", "VÀNG H4", "Giá theo PAXG: tính lại dừng lỗ và 5R theo giá vàng trên sàn của bạn.")
+
+
+def msg_bnb(d, today):
+    return msg_h4(d, "bnb", "BNB H4")
+
+
+MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh, "gold": msg_gold, "bnb": msg_bnb}
 
 
 # ---------- Gửi tin: Telegram và Zalo ----------
@@ -324,7 +337,7 @@ def main():
     vn_now = datetime.now(VN)
     today = vn_now.strftime("%Y-%m-%d")
     if a.jobs == "auto":
-        keys = ["ichi", "gold"] + (["v2", "bh"] if vn_now.weekday() == 0 else [])
+        keys = ["ichi", "gold", "bnb"] + (["v2", "bh"] if vn_now.weekday() == 0 else [])
     elif a.jobs == "all":
         keys = list(JOBS)
     else:
