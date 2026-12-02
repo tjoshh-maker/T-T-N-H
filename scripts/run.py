@@ -2,6 +2,7 @@
 
 Cách dùng:
     python scripts/run.py                 # tự chọn: Ichimoku + Vàng H4 mỗi ngày, thêm V2 + Mua đáy vào thứ Hai (giờ VN)
+    python scripts/run.py --jobs vn       # chỉ Chứng khoán ngày (lịch 15:20 thứ Hai–Sáu)
     python scripts/run.py --jobs gold,bnb # chỉ Vàng H4 và BNB H4 (lịch 4 giờ một lần; chỉ nhắn khi có tín hiệu hoặc thoát lệnh)
     python scripts/run.py --jobs all      # chạy cả 3
     python scripts/run.py --jobs ichi,v2  # chỉ chạy những bộ được nêu
@@ -34,6 +35,8 @@ JOBS = {
     "bnb": dict(name="BNB H4 (RSI 14)", script="h4scan.py",
                 args=["{tmp}/bnb_status.csv", "{tmp}/bnb_trades.csv", "BNBUSDT", "14", "2019-01-01", "BNB"],
                 files=["bnb_status.csv", "bnb_trades.csv"], check=("bnb_status.csv", 1)),
+    "vn": dict(name="Chứng khoán ngày (RSI 14, 3R)", script="vn1d.py", args=["{tmp}/vn1d_status.csv", "{tmp}/vn1d_trades.csv"],
+               files=["vn1d_status.csv", "vn1d_trades.csv"], check=("vn1d_status.csv", 6)),
 }
 
 
@@ -188,7 +191,27 @@ def msg_bnb(d, today):
     return msg_h4(d, "bnb", "BNB H4")
 
 
-MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh, "gold": msg_gold, "bnb": msg_bnb}
+def msg_vn(d, today):
+    """Chỉ nhắn theo lịch khi phiên hôm nay có mã báo mua hoặc thoát lệnh; chạy tay thì luôn nhắn."""
+    rows = read_csv(os.path.join(d, "vn1d_status.csv"))
+    by = lambda st: [r for r in rows if r["trang_thai"] == st]
+    out, event = [], False
+    if by("Mua mới"):
+        event = any(r["phien"] == today for r in by("Mua mới"))
+        out.append("CK BÁO MUA: " + "; ".join(
+            f"{r['ma']} giá {fmt(r['gia'])}, dừng lỗ {fmt(r['dung_lo'])} ({r['dung_lo_pct']}%), chốt lời {fmt(r['chot_loi'])} (+{r['chot_loi_pct']}%)"
+            for r in by("Mua mới")) + ". Mua ở giá mở cửa phiên sau; rủi ro tối đa 1% vốn mỗi lệnh.")
+    if by("Thoát lệnh"):
+        event = event or any(r["phien"] == today for r in by("Thoát lệnh"))
+        out.append("CK THOÁT: " + "; ".join(f"{r['ma']} {r['ghi_chu']} Lãi/lỗ {r['lai_hien_tai_pct']}%" for r in by("Thoát lệnh")))
+    held = by("Đang giữ")
+    out.append(f"Đang giữ {len(held)} mã" + (": " + ", ".join(f"{r['ma']} ({float(r['lai_hien_tai_pct']):+.1f}%)" for r in held) if held else "."))
+    if not event:
+        out.insert(0, f"Phiên {rows[0]['phien'] if rows else '–'}: không có tín hiệu mới.")
+    return out, event or os.environ.get("GITHUB_EVENT_NAME") != "schedule"
+
+
+MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh, "gold": msg_gold, "bnb": msg_bnb, "vn": msg_vn}
 
 
 # ---------- Gửi tin: Telegram và Zalo ----------

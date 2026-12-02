@@ -119,9 +119,13 @@ const VIEWS = {
     rules:"BNB/USDT (Binance) khung H4, cập nhật 4 giờ một lần. Cùng luật với Vàng H4 nhưng dùng RSI 14: RSI lên trên 70, hồi xuống dưới 50 rồi cắt lên lại 50, đồng thời giá đóng cửa cắt lên EMA50 (lệch tối đa 3 nến). Vào ở giá mở nến kế tiếp, dừng lỗ ở đáy thấp nhất 10 nến, chốt toàn bộ ở 5R. R đã trừ phí 0,05% mỗi chiều. Lịch sử lệnh trước 02/12/2026 là backtest từ 2019.",
     cols:[["coin","Mã"],["trang_thai","Trạng thái","badge"],["giai_doan","Giai đoạn","note"],["gia_hien_tai","Giá","num"],["rsi","RSI","num"],["ema50","EMA50","num"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi_5R","Chốt lời 5R","num"],["R_hien_tai","R hiện tại","R"],["rui_ro_pct","Rủi ro","risk100"],["so_lenh","Số lệnh","num"],["ty_le_thang","Tỷ lệ thắng %","num"],["tong_R","Tổng R","R"],["nen_tiep_luc","Nến tiếp theo"],["ghi_chu","Ghi chú","note"]],
     tcols:[["ngay_vao","Ngày vào"],["gia_vao","Giá vào","num"],["dung_lo","Dừng lỗ","num"],["chot_loi","Chốt lời","num"],["ngay_thoat","Ngày thoát"],["gia_thoat","Giá thoát","num"],["ket_qua","Kết quả"],["so_nen","Số nến","num"],["R","R","R"],["lai_pct","Lãi","pct100"],["nguon","Nguồn"]]},
+  vn1d:{title:"CK ngày", file:"vn1d_status.csv", trades:"vn1d_trades.csv", key:"vn", status:"trang_thai",
+    rules:"11 mã có kết quả tốt (MSR, MBB, STB, PVS, HDB, GVR, PVT, BID, VCB, HPG, GAS), khung ngày, quét lúc 15:20 thứ Hai–Sáu. Mua khi RSI 14 lên trên 70, hồi xuống dưới 50 rồi cắt lên lại 50, đồng thời giá đóng cửa cắt lên EMA50 (lệch tối đa 3 phiên). Mua ở giá mở cửa phiên sau, dừng lỗ ở đáy thấp nhất 10 phiên (khoảng −8%), chốt toàn bộ ở 3R (khoảng +24%). Tính T+2, % đã trừ phí và thuế khoảng 0,2% mỗi chiều. Rủi ro tối đa 1% vốn mỗi lệnh. Lịch sử trước 03/12/2026 là backtest từ 2019.",
+    cols:[["ma","Mã"],["trang_thai","Trạng thái","badge"],["gia","Giá","num"],["rsi14","RSI14","num"],["ema50","EMA50","num"],["gia_mua","Giá mua","num"],["dung_lo","Dừng lỗ","num"],["dung_lo_pct","Dừng lỗ %","pct100"],["chot_loi","Chốt lời 3R","num"],["chot_loi_pct","Chốt lời %","pct100"],["lai_hien_tai_pct","Lãi hiện tại","pct100"],["so_lenh","Số lệnh","num"],["ty_le_thang","Thắng %","num"],["lai_tb_pct","Lãi TB/lệnh","pct100"],["giai_doan","Giai đoạn","note"],["ghi_chu","Ghi chú","note"]],
+    tcols:[["ma","Mã"],["ngay_mua","Ngày mua"],["gia_mua","Giá mua","num"],["dung_lo","Dừng lỗ","num"],["chot_loi","Chốt lời","num"],["ngay_ban","Ngày bán"],["gia_ban","Giá bán","num"],["ket_qua","Kết quả"],["so_phien","Số phiên","num"],["lai_pct","Lãi","pct100"],["R","R","R"],["nguon","Nguồn"]]},
 };
-const TABS = [["home","Tổng quan"],["ichi3d","Ichimoku 3D"],["ichi1w","Ichimoku tuần"],["v2","V2 tuần"],["bh","Mua đáy"],["gold","Vàng H4"],["bnb","BNB H4"]];
-const JOBNAME = {ichi:"Ichimoku 3D & tuần", v2:"Tín hiệu V2 khung tuần", bh:"Mua đáy và giữ", gold:"Vàng H4 (RSI 21)", bnb:"BNB H4 (RSI 14)"};
+const TABS = [["home","Tổng quan"],["ichi3d","Ichimoku 3D"],["ichi1w","Ichimoku tuần"],["v2","V2 tuần"],["bh","Mua đáy"],["gold","Vàng H4"],["bnb","BNB H4"],["vn1d","CK ngày"]];
+const JOBNAME = {ichi:"Ichimoku 3D & tuần", v2:"Tín hiệu V2 khung tuần", bh:"Mua đáy và giữ", gold:"Vàng H4 (RSI 21)", bnb:"BNB H4 (RSI 14)", vn:"Chứng khoán ngày (RSI 14, 3R)"};
 
 let META = {}; const CACHE = {}; const STATE = {};
 const bust = () => "?t=" + Date.now();
@@ -167,7 +171,7 @@ function errLine(key){
 function msgHTML(t){ return esc(t).replace(/^([A-ZÀ-Ỹ0-9 %]{3,}:)/gm,'<span class="lead">$1</span>'); }
 
 async function renderHome(){
-  const cards = ["ichi","v2","bh","gold","bnb"].map(k=>{
+  const cards = ["ichi","v2","bh","gold","bnb","vn"].map(k=>{
     const m=META.messages?.[k], d=META.datasets?.[k];
     return `<div class="card"><h3>${JOBNAME[k]}</h3><div class="when">Cập nhật ${fmtTime(d?.updated)}</div>${errLine(k)}
       <div class="msg">${m?msgHTML(m.text):'<span class="sub">Chưa có dữ liệu</span>'}</div></div>`; }).join("");
@@ -179,7 +183,7 @@ async function renderView(id){
   const counts={}; rows.forEach(r=>counts[r[v.status]]=(counts[r[v.status]]||0)+1);
   const statuses=Object.keys(counts).sort((a,b)=>ORDER(a)-ORDER(b));
   let shown=rows.filter(r=>(s.mkt==="all"||r.market===s.mkt)&&(s.st==="all"||r[v.status]===s.st)
-    &&(!s.q||(r.coin||r.symbol||"").toLowerCase().includes(s.q.toLowerCase())));
+    &&(!s.q||(r.coin||r.symbol||r.ma||"").toLowerCase().includes(s.q.toLowerCase())));
   if(!s.sort) shown.sort((a,b)=>ORDER(a[v.status])-ORDER(b[v.status]) || (n(a.rank)??9)-(n(b.rank)??9));
   const kpis=statuses.filter(x=>ORDER(x)<9).slice(0,5).map(x=>`<div class="kpi"><b>${counts[x]}</b><span>${esc(x)}</span></div>`).join("");
   const mk = v.market ? `<div class="seg">${[["all","Tất cả"],["Crypto","Crypto"],["Chứng khoán","Chứng khoán"]].map(([k,l])=>`<button data-mkt="${k}" class="${s.mkt===k?'on':''}">${l}</button>`).join("")}</div>` : "";
@@ -191,7 +195,7 @@ async function renderView(id){
     ${table(shown, v.cols, id)}`;
   if(v.trades){
     let tr=await load(v.trades);
-    if(s.q) tr=tr.filter(r=>(r.coin||r.symbol||"").toLowerCase().includes(s.q.toLowerCase()));
+    if(s.q) tr=tr.filter(r=>(r.coin||r.symbol||r.ma||"").toLowerCase().includes(s.q.toLowerCase()));
     if(v.market && s.mkt!=="all") tr=tr.filter(r=>r.market===s.mkt);
     tr=[...tr].reverse();
     html += `<details ${s.open?'open':''} id="hist"><summary>${id==="bh"?"Lịch sử các lần mua":"Lịch sử lệnh"} (${tr.length})</summary>${table(tr, v.tcols, id+"_t")}</details>`;
