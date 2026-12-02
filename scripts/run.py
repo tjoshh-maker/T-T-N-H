@@ -1,7 +1,8 @@
 """Chạy các bộ quét, cập nhật dữ liệu cho dashboard (docs/data) và gửi thông báo Telegram.
 
 Cách dùng:
-    python scripts/run.py                 # tự chọn: Ichimoku mỗi ngày, thêm V2 + Mua đáy vào thứ Hai (giờ VN)
+    python scripts/run.py                 # tự chọn: Ichimoku + Vàng H4 mỗi ngày, thêm V2 + Mua đáy vào thứ Hai (giờ VN)
+    python scripts/run.py --jobs gold     # chỉ Vàng H4 (lịch 4 giờ một lần; chỉ nhắn khi có tín hiệu hoặc thoát lệnh)
     python scripts/run.py --jobs all      # chạy cả 3
     python scripts/run.py --jobs ichi,v2  # chỉ chạy những bộ được nêu
     python scripts/run.py --no-send       # không gửi Telegram, chỉ in tin nhắn ra màn hình
@@ -27,6 +28,8 @@ JOBS = {
                files=["v2_signals.csv"], check=("v2_signals.csv", 50)),
     "bh": dict(name="Mua đáy và giữ", script="bhscan.py", args=["{tmp}/bh_status.csv", "{tmp}/bh_buys.csv"],
                files=["bh_status.csv", "bh_buys.csv"], check=("bh_status.csv", 20)),
+    "gold": dict(name="Vàng H4 (RSI 21)", script="goldh4.py", args=["{tmp}/gold_status.csv", "{tmp}/gold_trades.csv"],
+                 files=["gold_status.csv", "gold_trades.csv"], check=("gold_status.csv", 1)),
 }
 
 
@@ -154,7 +157,25 @@ def msg_bh(d, today):
     return out
 
 
-MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh}
+def msg_gold(d, today):
+    """Trả về (các dòng, có cần nhắn không). Lịch 4 giờ chỉ nhắn khi có sự kiện; chạy tay thì luôn nhắn."""
+    r = read_csv(os.path.join(d, "gold_status.csv"))[0]
+    st = r["trang_thai"]
+    if st == "Mua mới":
+        lines = [f"VÀNG H4 BÁO MUA: giá vào ~{fmt(r['gia_vao'])}, dừng lỗ {fmt(r['dung_lo'])} (rủi ro {r['rui_ro_pct']}%), "
+                 f"chốt lời 5R {fmt(r['chot_loi_5R'])}. RSI21 {r['rsi21']}, EMA50 {fmt(r['ema50'])}.",
+                 "Giá theo PAXG: tính lại dừng lỗ và 5R theo giá vàng trên sàn của bạn."]
+    elif st == "Thoát lệnh":
+        lines = [f"VÀNG H4 THOÁT: {r['ghi_chu']} Kết quả {r['R_hien_tai']}R (vào {fmt(r['gia_vao'])})."]
+    else:
+        lines = [f"Giá {fmt(r['gia_hien_tai'])}, RSI21 {r['rsi21']}, EMA50 {fmt(r['ema50'])}. Giai đoạn: {r['giai_doan']}."]
+        if st == "Đang giữ":
+            lines.insert(0, f"ĐANG GIỮ: vào {fmt(r['gia_vao'])}, dừng lỗ {fmt(r['dung_lo'])}, chốt lời {fmt(r['chot_loi_5R'])}, hiện {r['R_hien_tai']}R.")
+    notify = st in ("Mua mới", "Thoát lệnh") or os.environ.get("GITHUB_EVENT_NAME") != "schedule"
+    return lines, notify
+
+
+MSG = {"ichi": msg_ichi, "v2": msg_v2, "bh": msg_bh, "gold": msg_gold}
 
 
 # ---------- Gửi tin: Telegram và Zalo ----------
@@ -279,14 +300,15 @@ def run_job(key, meta, today):
         n = len(read_csv(os.path.join(tmp, fname)))
         if n < need:
             raise RuntimeError(f"{fname} chỉ có {n} dòng (cần ít nhất {need}); có thể nguồn giá không truy cập được")
-        lines = MSG[key](tmp, today)
+        res = MSG[key](tmp, today)
+        lines, notify = res if isinstance(res, tuple) else (res, True)
         for f in job["files"]:
             shutil.copyfile(os.path.join(tmp, f), os.path.join(DATA, f))
         stamp = now_utc()
         entry.update(updated=stamp, lastAttempt={"at": stamp, "ok": True})
         text = "\n".join(lines)
         meta["messages"][key] = {"at": stamp, "text": text}
-        return f"📊 {job['name']}\n{text}"
+        return f"📊 {job['name']}\n{text}" if notify else None
     except Exception as e:
         entry["lastAttempt"] = {"at": now_utc(), "ok": False, "error": str(e)}
         return f"⚠️ {job['name']}: không cập nhật được – {e}. Dữ liệu cũ vẫn giữ nguyên trên dashboard."
@@ -302,7 +324,7 @@ def main():
     vn_now = datetime.now(VN)
     today = vn_now.strftime("%Y-%m-%d")
     if a.jobs == "auto":
-        keys = ["ichi"] + (["v2", "bh"] if vn_now.weekday() == 0 else [])
+        keys = ["ichi", "gold"] + (["v2", "bh"] if vn_now.weekday() == 0 else [])
     elif a.jobs == "all":
         keys = list(JOBS)
     else:
@@ -316,6 +338,9 @@ def main():
     url = dashboard_url()
     for k in keys:
         text = run_job(k, meta, today)
+        if text is None:
+            print(f"\n({JOBS[k]['name']}: không có sự kiện mới, không gửi tin)")
+            continue
         if url:
             text += f"\nXem dashboard: {url}"
         text += f"\n{NOTE}"
