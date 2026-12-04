@@ -36,9 +36,9 @@
    }
   },
   "vn": {
-   "updated": "2026-12-02T09:35:53Z",
+   "updated": "2026-12-04T06:52:03Z",
    "lastAttempt": {
-    "at": "2026-12-02T09:35:53Z",
+    "at": "2026-12-04T06:52:03Z",
     "ok": true
    }
   }
@@ -65,16 +65,14 @@
    "text": "Giá 519.16, RSI14 37.7, EMA50 552.37. Giai đoạn: Chờ RSI14 vượt 70."
   },
   "vn": {
-   "at": "2026-12-02T09:35:53Z",
-   "text": "Phiên 2026-12-02: không có tín hiệu mới.\nĐang giữ 1 mã: HDB (+13.5%)"
+   "at": "2026-12-04T06:52:03Z",
+   "text": "Phiên 2026-12-03: không có tín hiệu mới.\nĐang giữ 1 mã: HDB (+12.4%)"
   }
  },
  "lastRun": {
-  "at": "2026-12-04T01:04:29Z",
+  "at": "2026-12-04T06:52:03Z",
   "jobs": [
-   "ichi",
-   "gold",
-   "bnb"
+   "vn"
   ]
  }
 }
