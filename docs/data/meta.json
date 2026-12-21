@@ -1,37 +1,37 @@
 {
  "datasets": {
   "ichi": {
-   "updated": "2026-12-20T04:57:26Z",
+   "updated": "2026-12-21T05:37:15Z",
    "lastAttempt": {
-    "at": "2026-12-20T04:57:26Z",
+    "at": "2026-12-21T05:37:15Z",
     "ok": true
    }
   },
   "v2": {
-   "updated": "2026-12-14T14:03:01Z",
+   "updated": "2026-12-21T05:39:59Z",
    "lastAttempt": {
-    "at": "2026-12-14T14:03:01Z",
+    "at": "2026-12-21T05:39:59Z",
     "ok": true
    }
   },
   "bh": {
-   "updated": "2026-12-14T14:03:45Z",
+   "updated": "2026-12-21T05:40:42Z",
    "lastAttempt": {
-    "at": "2026-12-14T14:03:45Z",
+    "at": "2026-12-21T05:40:42Z",
     "ok": true
    }
   },
   "gold": {
-   "updated": "2026-12-20T23:18:17Z",
+   "updated": "2026-12-21T05:37:27Z",
    "lastAttempt": {
-    "at": "2026-12-20T23:18:17Z",
+    "at": "2026-12-21T05:37:27Z",
     "ok": true
    }
   },
   "bnb": {
-   "updated": "2026-12-20T23:18:29Z",
+   "updated": "2026-12-21T05:37:45Z",
    "lastAttempt": {
-    "at": "2026-12-20T23:18:29Z",
+    "at": "2026-12-21T05:37:45Z",
     "ok": true
    }
   },
@@ -45,24 +45,24 @@
  },
  "messages": {
   "ichi": {
-   "at": "2026-12-20T04:57:26Z",
-   "text": "Không có tín hiệu mới hôm nay. Nến 3D tiếp theo đóng 2026-12-21 07:00, nến tuần 2026-12-21 07:00."
+   "at": "2026-12-21T05:37:15Z",
+   "text": "Không có tín hiệu mới hôm nay. Nến 3D tiếp theo đóng 2026-12-22 07:00, nến tuần 2026-12-28 07:00.\nKhung tuần đang giữ 0 coin."
   },
   "v2": {
-   "at": "2026-12-14T14:03:01Z",
-   "text": "MUA MỚI: SHELL (crypto) giá 0.03914, dừng lỗ 0.02222, chốt 50% tại 0.07298, rủi ro 43.2%; WOO (crypto) giá 0.01306, dừng lỗ 0.00818, chốt 50% tại 0.02282, rủi ro 37.4%\nVỪA THOÁT: SSI (-1.04R)\nBTC: Chưa có thiết lập; VNINDEX: Chờ vượt Tenkan. Đang giữ 11 mã, đã chốt 2R giữ 50%: 0 mã."
+   "at": "2026-12-21T05:39:59Z",
+   "text": "MUA MỚI: STRK (crypto) giá 0.05301, dừng lỗ 0.03749, chốt 50% tại 0.08405, rủi ro 29.3%; INIT (crypto) giá 0.32021, dừng lỗ 0.10945, chốt 50% tại 0.74173, rủi ro 65.8%; EGLD (crypto) giá 2.626, dừng lỗ 1.742, chốt 50% tại 4.394, rủi ro 33.7%; VNZ (CK, nghìn đ) giá 585, dừng lỗ 545.6, chốt 50% tại 663.8, rủi ro 6.7%\nVỪA THOÁT: TCB (-1.09R)\nBTC: Chưa có thiết lập; VNINDEX: Chờ vượt Tenkan. Đang giữ 10 mã, đã chốt 2R giữ 50%: 1 mã."
   },
   "bh": {
-   "at": "2026-12-14T14:03:45Z",
-   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 82.7, giá hiện 57.52; LINK (crypto) cần tuần đóng trên Tenkan 10.182, giá hiện 7.214; TWT (crypto) cần tuần đóng trên Tenkan 0.3705, giá hiện 0.2385; LDO (crypto) cần tuần đóng trên Tenkan 0.31125, giá hiện 0.1893; ONDO (crypto) cần tuần đóng trên Tenkan 0.36835, giá hiện 0.2144; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 33.175, giá hiện 29.3; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.35, giá hiện 22.35; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 70.7, giá hiện 66.5\nĐANG TÍCH LŨY: ETH, AAVE, GAS, OIL, VNM, SAB, PNJ"
+   "at": "2026-12-21T05:40:42Z",
+   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 80.6, giá hiện 59.11; LINK (crypto) cần tuần đóng trên Tenkan 9.7595, giá hiện 7.802; TWT (crypto) cần tuần đóng trên Tenkan 0.339, giá hiện 0.2515; LDO (crypto) cần tuần đóng trên Tenkan 0.29215, giá hiện 0.2131; ONDO (crypto) cần tuần đóng trên Tenkan 0.33, giá hiện 0.1859; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 32.7, giá hiện 29.4; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.35, giá hiện 22.05; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 70.3, giá hiện 65.5\nĐANG TÍCH LŨY: AAVE, GAS, OIL, VNM, SAB, PNJ"
   },
   "gold": {
-   "at": "2026-12-20T23:18:17Z",
-   "text": "Giá 3,633.2, RSI21 43.6, EMA50 3,660.0. Giai đoạn: Chờ RSI21 vượt 70."
+   "at": "2026-12-21T05:37:27Z",
+   "text": "Giá 3,634.8, RSI21 45.0, EMA50 3,658.8. Giai đoạn: Chờ RSI21 vượt 70."
   },
   "bnb": {
-   "at": "2026-12-20T23:18:29Z",
-   "text": "Giá 453.6, RSI14 59.1, EMA50 446.35. Giai đoạn: Chờ RSI14 vượt 70."
+   "at": "2026-12-21T05:37:45Z",
+   "text": "Giá 445, RSI14 48.4, EMA50 446.48. Giai đoạn: Chờ RSI14 vượt 70."
   },
   "vn": {
    "at": "2026-12-18T15:03:37Z",
@@ -70,10 +70,13 @@
   }
  },
  "lastRun": {
-  "at": "2026-12-20T23:18:29Z",
+  "at": "2026-12-21T05:40:44Z",
   "jobs": [
+   "ichi",
    "gold",
-   "bnb"
+   "bnb",
+   "v2",
+   "bh"
   ]
  }
 }
