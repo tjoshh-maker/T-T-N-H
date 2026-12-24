@@ -22,16 +22,16 @@
    }
   },
   "gold": {
-   "updated": "2026-12-23T18:53:53Z",
+   "updated": "2026-12-24T00:07:34Z",
    "lastAttempt": {
-    "at": "2026-12-23T18:53:53Z",
+    "at": "2026-12-24T00:07:34Z",
     "ok": true
    }
   },
   "bnb": {
-   "updated": "2026-12-23T18:54:04Z",
+   "updated": "2026-12-24T00:07:45Z",
    "lastAttempt": {
-    "at": "2026-12-23T18:54:04Z",
+    "at": "2026-12-24T00:07:45Z",
     "ok": true
    }
   },
@@ -57,12 +57,12 @@
    "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 80.6, giá hiện 59.11; LINK (crypto) cần tuần đóng trên Tenkan 9.7595, giá hiện 7.802; TWT (crypto) cần tuần đóng trên Tenkan 0.339, giá hiện 0.2515; LDO (crypto) cần tuần đóng trên Tenkan 0.29215, giá hiện 0.2131; ONDO (crypto) cần tuần đóng trên Tenkan 0.33, giá hiện 0.1859; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 32.7, giá hiện 29.4; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.35, giá hiện 22.05; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 70.3, giá hiện 65.5\nĐANG TÍCH LŨY: AAVE, GAS, OIL, VNM, SAB, PNJ"
   },
   "gold": {
-   "at": "2026-12-23T18:53:53Z",
-   "text": "Giá 3,563.9, RSI21 36.6, EMA50 3,628.2. Giai đoạn: Chờ RSI21 vượt 70."
+   "at": "2026-12-24T00:07:34Z",
+   "text": "Giá 3,596.5, RSI21 45.1, EMA50 3,625.5. Giai đoạn: Chờ RSI21 vượt 70."
   },
   "bnb": {
-   "at": "2026-12-23T18:54:04Z",
-   "text": "Giá 449.3, RSI14 52.3, EMA50 446.52. Giai đoạn: Chờ RSI14 vượt 70."
+   "at": "2026-12-24T00:07:45Z",
+   "text": "Giá 454, RSI14 56.1, EMA50 447.08. Giai đoạn: Chờ RSI14 vượt 70."
   },
   "vn": {
    "at": "2026-12-23T15:49:54Z",
@@ -70,7 +70,7 @@
   }
  },
  "lastRun": {
-  "at": "2026-12-23T18:54:04Z",
+  "at": "2026-12-24T00:07:45Z",
   "jobs": [
    "gold",
    "bnb"
