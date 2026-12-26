@@ -1,8 +1,8 @@
 coin,trang_thai,bao_mua,gia_dong_nen,gia_hien_tai,nen_dong_luc,nen_tiep_luc,tenkan,kijun,ngay_vao,gia_vao,dung_lo,test_tenkan,canh_bao,nguong_tenkan,chot_loi_kijun,moc_2R,rui_ro_pct,R_hien_tai,lai_pct,so_lan_that_bai,ghi_chu,cap_nhat
-BTC,Chờ tín hiệu,,49212.9,49686.1,2026-12-25 07:00,2026-12-28 07:00,51166.4,62865.4,,,,,,,,,,,,5,Đủ 5 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (51166.4).,2026-12-25T05:57:07Z
-ETH,Mua mới,MUA,1560.9,1573.75,2026-12-25 07:00,2026-12-28 07:00,1484.6,1915.24,2026-12-25,1560.9,1446.31,0,,1484.6,1915.24,1790.08,7.34,0.11,0.82,5,Tín hiệu mới: mua ngay sau khi nến 3D đóng; đặt dừng lỗ trên sàn. Lưới an toàn: bán nếu nến 3D ĐÓNG dưới Kijun.,2026-12-25T05:57:07Z
-BNB,Chờ tín hiệu,,464.0,467.4,2026-12-25 07:00,2026-12-28 07:00,486.5,587.44,,,,,,,,,,,,10,Đủ 10 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (486.5).,2026-12-25T05:57:07Z
-SOL,Chờ tín hiệu,,60.41,61.67,2026-12-23 07:00,2026-12-26 07:00,63.125,87.0,,,,,,,,,,,,7,Đủ 7 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (63.125).,2026-12-25T05:57:07Z
-LINK,Chờ tín hiệu,,7.878,7.939,2026-12-23 07:00,2026-12-26 07:00,8.214,10.417,,,,,,,,,,,,9,Đủ 9 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (8.214).,2026-12-25T05:57:07Z
-ZEC,Chờ tín hiệu,,712.8,812.0,2026-12-24 07:00,2026-12-27 07:00,786.24,993.22,,,,,,,,,,,,8,Đủ 8 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (786.24).,2026-12-25T05:57:07Z
-NEAR,Chờ tín hiệu,,2.216,2.273,2026-12-24 07:00,2026-12-27 07:00,2.795,4.0155,,,,,,,,,,,,5,Đủ 5 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (2.795).,2026-12-25T05:57:07Z
+BTC,Chờ tín hiệu,,49212.9,49053.9,2026-12-25 07:00,2026-12-28 07:00,51166.4,62865.4,,,,,,,,,,,,5,Đủ 5 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (51166.4).,2026-12-26T05:50:27Z
+ETH,Mua mới,MUA,1560.9,1561.8,2026-12-25 07:00,2026-12-28 07:00,1484.6,1915.24,2026-12-25,1560.9,1446.31,0,,1484.6,1915.24,1790.08,7.34,0.01,0.06,5,Tín hiệu mới: mua ngay sau khi nến 3D đóng; đặt dừng lỗ trên sàn. Lưới an toàn: bán nếu nến 3D ĐÓNG dưới Kijun.,2026-12-26T05:50:27Z
+BNB,Chờ tín hiệu,,464.0,462.8,2026-12-25 07:00,2026-12-28 07:00,486.5,587.44,,,,,,,,,,,,10,Đủ 10 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (486.5).,2026-12-26T05:50:27Z
+SOL,Chờ tín hiệu,,61.38,59.95,2026-12-26 07:00,2026-12-29 07:00,63.125,82.7,,,,,,,,,,,,7,Đủ 7 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (63.125).,2026-12-26T05:50:27Z
+LINK,Chờ tín hiệu,,7.954,7.801,2026-12-26 07:00,2026-12-29 07:00,8.086,10.108,,,,,,,,,,,,9,Đủ 9 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (8.086).,2026-12-26T05:50:27Z
+ZEC,Chờ tín hiệu,,712.8,794.9,2026-12-24 07:00,2026-12-27 07:00,786.24,993.22,,,,,,,,,,,,8,Đủ 8 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (786.24).,2026-12-26T05:50:27Z
+NEAR,Chờ tín hiệu,,2.216,2.276,2026-12-24 07:00,2026-12-27 07:00,2.795,4.0155,,,,,,,,,,,,5,Đủ 5 lần thất bại: báo mua nếu nến 3D tới ĐÓNG trên Tenkan (2.795).,2026-12-26T05:50:27Z
