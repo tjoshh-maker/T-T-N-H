@@ -1,37 +1,37 @@
 {
  "datasets": {
   "ichi": {
-   "updated": "2026-12-27T05:42:18Z",
+   "updated": "2026-12-28T06:24:57Z",
    "lastAttempt": {
-    "at": "2026-12-27T05:42:18Z",
+    "at": "2026-12-28T06:24:57Z",
     "ok": true
    }
   },
   "v2": {
-   "updated": "2026-12-21T05:39:59Z",
+   "updated": "2026-12-28T06:27:26Z",
    "lastAttempt": {
-    "at": "2026-12-21T05:39:59Z",
+    "at": "2026-12-28T06:27:26Z",
     "ok": true
    }
   },
   "bh": {
-   "updated": "2026-12-21T05:40:42Z",
+   "updated": "2026-12-28T06:28:07Z",
    "lastAttempt": {
-    "at": "2026-12-21T05:40:42Z",
+    "at": "2026-12-28T06:28:07Z",
     "ok": true
    }
   },
   "gold": {
-   "updated": "2026-12-27T23:38:15Z",
+   "updated": "2026-12-28T06:25:10Z",
    "lastAttempt": {
-    "at": "2026-12-27T23:38:15Z",
+    "at": "2026-12-28T06:25:10Z",
     "ok": true
    }
   },
   "bnb": {
-   "updated": "2026-12-27T23:38:32Z",
+   "updated": "2026-12-28T06:25:25Z",
    "lastAttempt": {
-    "at": "2026-12-27T23:38:32Z",
+    "at": "2026-12-28T06:25:25Z",
     "ok": true
    }
   },
@@ -45,24 +45,24 @@
  },
  "messages": {
   "ichi": {
-   "at": "2026-12-27T05:42:18Z",
-   "text": "3D BÁO MUA: ZEC giá vào 804.6, dừng lỗ 700.7, rủi ro 12.91%"
+   "at": "2026-12-28T06:24:57Z",
+   "text": "3D THOÁT: ETH – Nến 3D vừa đóng: đóng dưới kijun tại 1578.97. Bán toàn bộ.\nKhung tuần đang giữ 0 coin."
   },
   "v2": {
-   "at": "2026-12-21T05:39:59Z",
-   "text": "MUA MỚI: STRK (crypto) giá 0.05301, dừng lỗ 0.03749, chốt 50% tại 0.08405, rủi ro 29.3%; INIT (crypto) giá 0.32021, dừng lỗ 0.10945, chốt 50% tại 0.74173, rủi ro 65.8%; EGLD (crypto) giá 2.626, dừng lỗ 1.742, chốt 50% tại 4.394, rủi ro 33.7%; VNZ (CK, nghìn đ) giá 585, dừng lỗ 545.6, chốt 50% tại 663.8, rủi ro 6.7%\nVỪA THOÁT: TCB (-1.09R)\nBTC: Chưa có thiết lập; VNINDEX: Chờ vượt Tenkan. Đang giữ 10 mã, đã chốt 2R giữ 50%: 1 mã."
+   "at": "2026-12-28T06:27:26Z",
+   "text": "VỪA THOÁT: POW (-1.07R), HVN (-1.05R), STB (-1.09R), TPB (-1.07R)\nBTC: Chưa có thiết lập; VNINDEX: Chờ vượt Tenkan. Đang giữ 8 mã, đã chốt 2R giữ 50%: 1 mã."
   },
   "bh": {
-   "at": "2026-12-21T05:40:42Z",
-   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 80.6, giá hiện 59.11; LINK (crypto) cần tuần đóng trên Tenkan 9.7595, giá hiện 7.802; TWT (crypto) cần tuần đóng trên Tenkan 0.339, giá hiện 0.2515; LDO (crypto) cần tuần đóng trên Tenkan 0.29215, giá hiện 0.2131; ONDO (crypto) cần tuần đóng trên Tenkan 0.33, giá hiện 0.1859; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 32.7, giá hiện 29.4; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.35, giá hiện 22.05; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 70.3, giá hiện 65.5\nĐANG TÍCH LŨY: AAVE, GAS, OIL, VNM, SAB, PNJ"
+   "at": "2026-12-28T06:28:07Z",
+   "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 77.925, giá hiện 59.17; LINK (crypto) cần tuần đóng trên Tenkan 9.363, giá hiện 7.591; TWT (crypto) cần tuần đóng trên Tenkan 0.3344, giá hiện 0.2369; LDO (crypto) cần tuần đóng trên Tenkan 0.2756, giá hiện 0.2159; ONDO (crypto) cần tuần đóng trên Tenkan 0.28805, giá hiện 0.1489; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 30.8, giá hiện 25.85; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.275, giá hiện 20.5; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 67.05, giá hiện 61.1\nĐANG TÍCH LŨY: AAVE, GAS, OIL, VNM, SAB, PNJ"
   },
   "gold": {
-   "at": "2026-12-27T23:38:15Z",
-   "text": "Giá 3,629.4, RSI21 55.1, EMA50 3,620.2. Giai đoạn: Chờ RSI21 vượt 70."
+   "at": "2026-12-28T06:25:10Z",
+   "text": "Giá 3,568.9, RSI21 36.1, EMA50 3,617.4. Giai đoạn: Chờ RSI21 vượt 70."
   },
   "bnb": {
-   "at": "2026-12-27T23:38:32Z",
-   "text": "Giá 471.7, RSI14 62.2, EMA50 458.77. Giai đoạn: Chờ RSI14 vượt 70."
+   "at": "2026-12-28T06:25:25Z",
+   "text": "Giá 461, RSI14 46.7, EMA50 459.06. Giai đoạn: Chờ RSI14 vượt 70."
   },
   "vn": {
    "at": "2026-12-25T15:46:16Z",
@@ -70,10 +70,13 @@
   }
  },
  "lastRun": {
-  "at": "2026-12-27T23:38:32Z",
+  "at": "2026-12-28T06:28:11Z",
   "jobs": [
+   "ichi",
    "gold",
-   "bnb"
+   "bnb",
+   "v2",
+   "bh"
   ]
  }
 }
