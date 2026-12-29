@@ -1,9 +1,9 @@
 {
  "datasets": {
   "ichi": {
-   "updated": "2026-12-28T06:24:57Z",
+   "updated": "2026-12-29T07:02:43Z",
    "lastAttempt": {
-    "at": "2026-12-28T06:24:57Z",
+    "at": "2026-12-29T07:02:43Z",
     "ok": true
    }
   },
@@ -22,16 +22,16 @@
    }
   },
   "gold": {
-   "updated": "2026-12-29T00:34:54Z",
+   "updated": "2026-12-29T07:02:57Z",
    "lastAttempt": {
-    "at": "2026-12-29T00:34:54Z",
+    "at": "2026-12-29T07:02:57Z",
     "ok": true
    }
   },
   "bnb": {
-   "updated": "2026-12-29T00:35:07Z",
+   "updated": "2026-12-29T07:03:15Z",
    "lastAttempt": {
-    "at": "2026-12-29T00:35:07Z",
+    "at": "2026-12-29T07:03:15Z",
     "ok": true
    }
   },
@@ -45,8 +45,8 @@
  },
  "messages": {
   "ichi": {
-   "at": "2026-12-28T06:24:57Z",
-   "text": "3D THOÁT: ETH – Nến 3D vừa đóng: đóng dưới kijun tại 1578.97. Bán toàn bộ.\nKhung tuần đang giữ 0 coin."
+   "at": "2026-12-29T07:02:43Z",
+   "text": "Không có tín hiệu mới hôm nay. Nến 3D tiếp theo đóng 2026-12-30 07:00, nến tuần 2027-01-04 07:00."
   },
   "v2": {
    "at": "2026-12-28T06:27:26Z",
@@ -57,12 +57,12 @@
    "text": "CHỜ LẦN 3: SOL (crypto) cần tuần đóng trên Tenkan 77.925, giá hiện 59.17; LINK (crypto) cần tuần đóng trên Tenkan 9.363, giá hiện 7.591; TWT (crypto) cần tuần đóng trên Tenkan 0.3344, giá hiện 0.2369; LDO (crypto) cần tuần đóng trên Tenkan 0.2756, giá hiện 0.2159; ONDO (crypto) cần tuần đóng trên Tenkan 0.28805, giá hiện 0.1489; PLX (CK, nghìn đ) cần tuần đóng trên Tenkan 30.8, giá hiện 25.85; HVN (CK, nghìn đ) cần tuần đóng trên Tenkan 22.275, giá hiện 20.5; MSN (CK, nghìn đ) cần tuần đóng trên Tenkan 67.05, giá hiện 61.1\nĐANG TÍCH LŨY: AAVE, GAS, OIL, VNM, SAB, PNJ"
   },
   "gold": {
-   "at": "2026-12-29T00:34:54Z",
-   "text": "Giá 3,584.1, RSI21 42.8, EMA50 3,610.2. Giai đoạn: Chờ RSI21 vượt 70."
+   "at": "2026-12-29T07:02:57Z",
+   "text": "Giá 3,589.7, RSI21 44.8, EMA50 3,609.4. Giai đoạn: Chờ RSI21 vượt 70."
   },
   "bnb": {
-   "at": "2026-12-29T00:35:07Z",
-   "text": "Giá 462.9, RSI14 51.5, EMA50 458.84. Giai đoạn: Chờ RSI14 vượt 70."
+   "at": "2026-12-29T07:03:15Z",
+   "text": "Giá 463.8, RSI14 52.6, EMA50 459.03. Giai đoạn: Chờ RSI14 vượt 70."
   },
   "vn": {
    "at": "2026-12-28T19:07:53Z",
@@ -70,8 +70,9 @@
   }
  },
  "lastRun": {
-  "at": "2026-12-29T00:35:07Z",
+  "at": "2026-12-29T07:03:15Z",
   "jobs": [
+   "ichi",
    "gold",
    "bnb"
   ]
